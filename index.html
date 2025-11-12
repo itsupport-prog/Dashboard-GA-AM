@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hastari Corp · HCGA Dashboard</title>
+  <link rel="icon" href="https://lokerly.com/hastari-corp/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4f6f8; --card:#fff; --text:#0f172a; --muted:#64748b;
+      --brand:#E31E25; --brand-2:#A11217; --ring:rgba(227,30,37,.25);
+    }
+    [data-theme="dark"]{
+      --bg:#0b1220; --card:#0f172a; --text:#e5e7eb; --muted:#94a3b8; --ring:rgba(227,30,37,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans";
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(227,30,37,.06), transparent 60%),
+        radial-gradient(800px 400px at 0% 100%, rgba(161,18,23,.06), transparent 60%), var(--bg);
+      color:var(--text);
+    }
+    .container{max-width:1100px; margin:0 auto; padding:24px}
+    .topbar{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:24px; border-bottom:3px solid var(--brand); padding-bottom:10px}
+    .brand{display:flex; align-items:center; gap:14px}
+    .brand img{width:56px; height:56px; border-radius:12px; object-fit:contain; box-shadow:0 8px 18px rgba(227,30,37,.2)}
+    .brand h1{margin:0; font-size:22px; font-weight:700; letter-spacing:.2px}
+    .muted{color:var(--muted); font-size:13px; margin-top:2px}
+    .btn{appearance:none; border:none; outline:none; cursor:pointer; padding:10px 14px; border-radius:10px; font-weight:600; background:var(--card); color:var(--text); box-shadow:0 1px 0 rgba(15,23,42,.04), 0 1px 3px rgba(2,6,23,.06)}
+    .btn:hover{box-shadow:0 6px 20px rgba(2,6,23,.12); transform:translateY(-1px)}
+    .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
+    @media (max-width:900px){.grid{grid-template-columns:repeat(6,1fr)}}
+    @media (max-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+    .card{
+      grid-column:span 6; background:var(--card); border-radius:16px; padding:18px; position:relative; overflow:hidden;
+      box-shadow:0 10px 30px rgba(2,6,23,.08); transition:transform .18s ease, box-shadow .18s ease;
+      border:1px solid rgba(2,6,23,.06); border-left:6px solid var(--brand)
+    }
+    .card:hover{transform:translateY(-2px); box-shadow:0 18px 50px rgba(2,6,23,.16)}
+    .eyebrow{font-size:12px; color:var(--muted); letter-spacing:.3px; text-transform:uppercase}
+    .card-head{display:flex; align-items:center; gap:10px}
+    .icon{font-size:22px}
+    h2{margin:6px 0 10px; font-size:18px}
+    p{margin:0; color:var(--muted); font-size:13px}
+    .cta{
+      margin-top:14px; display:inline-flex; align-items:center; gap:8px; font-weight:600; text-decoration:none; color:#fff;
+      background:linear-gradient(135deg, var(--brand), var(--brand-2)); padding:10px 14px; border-radius:10px;
+      box-shadow:0 8px 20px rgba(227,30,37,.35)
+    }
+    .cta:focus{outline:3px solid var(--ring); outline-offset:2px}
+    /* Dropdown (details) */
+    details.dropdown{grid-column:span 12; background:var(--card); border-radius:16px; padding:18px; border:1px solid rgba(2,6,23,.06); box-shadow:0 10px 30px rgba(2,6,23,.08)}
+    details.dropdown > summary{
+      list-style:none; display:flex; align-items:center; justify-content:space-between; gap:10px;
+      background:var(--card); border:1px solid rgba(2,6,23,.08); padding:10px 14px; border-radius:10px; font-weight:600; cursor:pointer;
+      margin-top:10px;
+    }
+    details.dropdown > summary::-webkit-details-marker{display:none}
+    .menu{margin-top:10px; border:1px solid rgba(2,6,23,.08); border-radius:12px; overflow:hidden}
+    .menu a{display:flex; align-items:center; gap:10px; padding:12px 14px; text-decoration:none; color:var(--text); font-weight:500; background:var(--card)}
+    .menu a:hover{background:rgba(227,30,37,.07)}
+    footer{margin-top:28px; text-align:center; color:var(--muted); font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar" role="banner">
+      <div class="brand" aria-label="Hastari Corp HCGA">
+        <img src="https://lokerly.com/hastari-corp/"/>
+        <div>
+          <h1>HCGA Dashboard</h1>
+          <p class="muted">Hastari Corporation · General Affairs & Asset Management</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <!-- Label diganti ke 'Theme' -->
+        <button class="btn" id="themeToggle" aria-pressed="false" title="Toggle theme">Theme</button>
+      </div>
+    </header>
+
+    <main class="grid" role="navigation" aria-label="Menu HCGA">
+      <!-- Task Monitoring GA & AM -->
+      <section class="card" aria-labelledby="gaam">
+        <div class="eyebrow">Monitoring</div>
+        <div class="card-head">
+          <span class="icon" aria-hidden="true">📋</span>
+          <h2 id="gaam">Task Monitoring GA & AM</h2>
+        </div>
+        <p>Memonitor progres tugas General Affair & Asset Management secara real-time.</p>
+        <a class="cta" target="_blank" rel="noopener"
+           href="https://docs.google.com/spreadsheets/d/1PCvJqdB-nllCxs7s1JpAuq_2RlSTZbOByENFo3tXCK8/edit?usp=sharing">Open</a>
+      </section>
+
+      <!-- Data Kendaraan -->
+      <section class="card" aria-labelledby="kendaraan">
+        <div class="eyebrow">Vehicle Inventory</div>
+        <div class="card-head">
+          <span class="icon" aria-hidden="true">🚗</span>
+          <h2 id="kendaraan">Data Kendaraan</h2>
+        </div>
+        <p>Database kendaraan untuk pajak, perawatan, dan penjadwalan operasional.</p>
+        <a class="cta" target="_blank" rel="noopener"
+           href="https://docs.google.com/spreadsheets/d/1BJT7M-fq7wJSCcTHxMPVFd0kEyxXwNGYGCl8OL81gFY/edit?usp=sharing">Open</a>
+      </section>
+
+      <!-- Pendataan Laptop HO -->
+      <section class="card" aria-labelledby="laptop">
+        <div class="eyebrow">IT Assets</div>
+
+        <div class="card-head">
+          <span class="icon" aria-hidden="true">💻</span>
+          <h2 id="laptop">Pendataan Laptop HO</h2>
+        </div>
+        <p>Pendataan perangkat laptop Head Office untuk audit dan lifecycle management.</p>
+        <a class="cta" target="_blank" rel="noopener"
+           href="https://docs.google.com/spreadsheets/d/18zz-vSxXIUyXrzBOg61ZGVS_SCQ2XjUm/edit?usp=sharing&ouid=111965222919002650000&rtpof=true&sd=true">Open</a>
+      </section>
+
+      <!-- EMAS -->
+      <section class="card" aria-labelledby="emas">
+        <div class="eyebrow">Platform</div>
+        <div class="card-head">
+          <span class="icon" aria-hidden="true">📊</span>
+          <h2 id="emas">EMAS</h2>
+        </div>
+        <p>Dashboard EMAS untuk pengelolaan aset: monitoring, pelacakan, dan laporan.</p>
+        <a class="cta" target="_blank" rel="noopener" href="https://emas.bodha.co.id/en/ga/asset/dashboard">Open</a>
+      </section>
+
+      <!-- Forms dropdown: pakai <details> agar pasti berfungsi tanpa JS -->
+      <details class="dropdown" open aria-labelledby="form">
+        <summary>
+          <div class="card-head" style="width:100%;"><span class="icon" aria-hidden="true">📝</span><strong>Form</strong></div>
+          <span aria-hidden="true">▾</span>
+        </summary>
+        <div class="menu" id="formMenu">
+          <a target="_blank" rel="noopener" href="https://forms.gle/bWDPsPLq251sDenS7">Form Permintaan ATK & Materai</a>
+          <a target="_blank" rel="noopener" href="https://forms.gle/ryderX9YFBeRMeac9">Form Pendataan Fisik Aset HJS</a>
+          <a target="_blank" rel="noopener" href="https://forms.gle/sCwQ4eoUHZmztNr78">Form Permintaan Aktivasi Fitur GoCorp</a>
+          <a target="_blank" rel="noopener" href="https://forms.gle/QoeJxmC1AwGv7Qp7A">Form Jadwal Driver Hastaricorp</a>
+        </div>
+      </details>
+    </main>
+
+    <footer>© 2025 Hastari Corporation — Divisi HCGA.</footer>
+  </div>
+
+  <script>
+    // Theme toggle (remembered)
+    const themeToggle = document.getElementById('themeToggle');
+    const setTheme = (mode) => { document.documentElement.dataset.theme = mode; localStorage.setItem('hcga-theme', mode); }
+    const saved = localStorage.getItem('hcga-theme');
+    if (saved) setTheme(saved);
+    themeToggle?.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      themeToggle.setAttribute('aria-pressed', String(next === 'dark'));
+    });
+    if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      setTheme('dark'); themeToggle?.setAttribute('aria-pressed','true');
+    }
+  </script>
+</body>
+</html>
